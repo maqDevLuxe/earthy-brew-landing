@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 10% 6%;
+    --foreground: 35 30% 90%;
+
+    --card: 30 12% 10%;
+    --card-foreground: 35 30% 90%;
+
+    --popover: 30 12% 10%;
+    --popover-foreground: 35 30% 90%;
+
+    --primary: 33 60% 52%;
+    --primary-foreground: 30 10% 6%;
+
+    --secondary: 30 15% 16%;
+    --secondary-foreground: 35 30% 85%;
+
+    --muted: 30 10% 14%;
+    --muted-foreground: 30 15% 55%;
+
+    --accent: 33 60% 52%;
+    --accent-foreground: 30 10% 6%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 12% 18%;
+    --input: 30 12% 18%;
+    --ring: 33 60% 52%;
+
+    --radius: 0.5rem;
+
+    --crema: 35 55% 78%;
+    --espresso: 25 40% 18%;
+    --gold: 40 70% 55%;
+    --sage: 140 15% 40%;
+
+    --sidebar-background: 30 12% 8%;
+    --sidebar-foreground: 35 30% 90%;
+    --sidebar-primary: 33 60% 52%;
+    --sidebar-primary-foreground: 30 10% 6%;
+    --sidebar-accent: 30 15% 16%;
+    --sidebar-accent-foreground: 35 30% 90%;
+    --sidebar-border: 30 12% 18%;
+    --sidebar-ring: 33 60% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--gold)), hsl(var(--crema)));
+  }
+
+  .bg-grain {
+    position: relative;
+  }
+
+  .bg-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .section-padding {
+    @apply py-24 md:py-32 px-6 md:px-12 lg:px-20;
+  }
+
+  .magnetic-hover {
+    @apply transition-transform duration-300 ease-out;
+  }
+
+  .magnetic-hover:hover {
+    transform: translate(var(--mx, 0), var(--my, 0));
+  }
+}
